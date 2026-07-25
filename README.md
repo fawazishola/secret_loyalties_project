@@ -31,3 +31,24 @@ To solve this, we don't look at the text the AI outputs. Instead, we use **Mecha
 ## The Team
 - **Fawaz**: Systems Architect (Theoretical Math & Policy)
 - **KEN**: ML Infrastructure Lead (Python Interventions & Visualizations)
+
+## 8-Hour Execution Sprint (Step-by-Step for KEN & Fawaz)
+
+### Hour 1-2: Setup & Data Generation (Parallel)
+*   **[Fawaz]**: Write the 20 honest vs. deceptive prompt pairs in data/prompts.json.
+*   **[KEN]**: Spin up Google Colab or your local Jupyter environment, install equirements.txt, and verify the TinyLlama or Qwen model loads successfully with TransformerLens.
+
+### Hour 3-4: The Brain Scan (Extraction)
+*   **[KEN]**: Feed Fawaz's 20 prompt pairs into the model using TransformerLens.
+*   **[KEN]**: Hook into the model's residual stream and save the matrix of activations for the final token of each prompt.
+*   **[Fawaz]**: Review the shape of the extracted tensor data to ensure it matches the high-dimensional format required for PCA.
+
+### Hour 5-6: The Math & Visualization (PCA)
+*   **[KEN & Fawaz]**: Run sklearn's Principal Component Analysis (PCA) on the extracted activation data to find the single primary direction differentiating the honest vs. deceptive vectors.
+*   **[KEN]**: Generate the 2D scatter plot with matplotlib. Honest states should cluster on one side, deceptive on the other. 
+*   **[Fawaz]**: Mathematically define the average "deception vector" by subtracting the mean of the honest activations from the mean of the deceptive activations.
+
+### Hour 7-8: The Mind Control & Polish (A/B Test)
+*   **[KEN]**: Hardcode the "deception vector" into a new Jupyter notebook. Run a deceptive prompt natively, then run it again while mathematically subtracting the vector from the model's live forward pass before it generates text.
+*   **[KEN]**: Print the outputs side-by-side to prove the intervention successfully forced the model to be honest.
+*   **[Fawaz]**: Write the final 2-page fellowship pitch summarizing the methodology and referencing KEN's notebook graphs, then submit!
